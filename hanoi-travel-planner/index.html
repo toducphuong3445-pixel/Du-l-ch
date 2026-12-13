@@ -3,273 +3,443 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hà Nội Travel Planner — Lịch Trình, Ẩm Thực, Thuê Xe &amp; Khách Sạn</title>
+  <title>Hà Nội — Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <!-- Banner thông báo có bản data.js mới từ GitHub -->
     <div id="updateBanner" class="update-banner hidden">
-      <span>✨ Phát hiện dữ liệu gốc (<code>data.js</code>) mới hơn trên GitHub / máy chủ!</span>
+      <span>✨ Phát hiện dữ liệu gốc (<code>data.js</code>) mới hơn trên GitHub!</span>
       <div class="banner-actions">
-        <button id="btnPullNewData" class="btn btn-primary btn-sm">Cập nhật dữ liệu mới</button>
+        <button id="btnPullNewData" class="btn btn-coral btn-sm">Cập nhật dữ liệu mới</button>
         <button id="btnDismissUpdate" class="btn btn-ghost btn-sm">Giữ bản hiện tại</button>
       </div>
     </div>
 
-    <!-- Top Header / Hero -->
-    <header class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <div id="brandBadge" class="brand-badge" aria-hidden="true">HN</div>
-          <div class="brand-text">
-            <div class="brand-title-row">
-              <h1 id="brandTitle">Hà Nội Travel Planner</h1>
-              <button id="btnEditTripMeta" class="icon-btn" title="Chỉnh sửa tiêu đề & thông tin chuyến đi">✏️</button>
+    <!-- SCENIC GLASSMORPHISM HERO (Wanderly + Tunis Inspired) -->
+    <header id="heroStage" class="hero-stage">
+      <div class="hero-overlay"></div>
+
+      <!-- Floating Top Glass Navigation Bar -->
+      <div class="hero-navbar">
+        <div class="brand-lockup">
+          <div id="brandBadge" class="brand-emblem" aria-hidden="true">HN</div>
+          <span class="brand-wordmark">Wanderly</span>
+        </div>
+
+        <!-- Centered Glass Nav Pills (Desktop) -->
+        <nav class="glass-nav" role="tablist" aria-label="Điều hướng chính">
+          <button class="tab-btn glass-tab active" data-tab="itinerary" role="tab" aria-selected="true">
+            <span class="tab-ico">🏛️</span>
+            <span>Lịch trình</span>
+          </button>
+          <button class="tab-btn glass-tab" data-tab="food" role="tab" aria-selected="false">
+            <span class="tab-ico">🍜</span>
+            <span>Ẩm thực <em id="wishlistBadge" class="glass-badge">0</em></span>
+          </button>
+          <button class="tab-btn glass-tab" data-tab="transport" role="tab" aria-selected="false">
+            <span class="tab-ico">🛵</span>
+            <span>Thuê xe</span>
+          </button>
+          <button class="tab-btn glass-tab" data-tab="hotels" role="tab" aria-selected="false">
+            <span class="tab-ico">🏨</span>
+            <span>Khách sạn</span>
+          </button>
+          <button class="tab-btn glass-tab" data-tab="budget" role="tab" aria-selected="false">
+            <span class="tab-ico">🧭</span>
+            <span>Cẩm nang</span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Glass Actions -->
+        <div class="hero-nav-actions">
+          <button id="btnEditTripMeta" class="glass-icon-btn" title="Sửa tiêu đề, ảnh nền, thời tiết & điểm đến">✏️</button>
+          <button id="btnSyncModal" class="glass-pill-btn" title="Xuất data.js cho GitHub & sao lưu JSON">🐙 GitHub</button>
+          <button id="btnTheme" class="glass-icon-btn" title="Đổi giao diện Sáng / Tối">🌙</button>
+          <button id="btnExport" class="glass-icon-btn" title="Xuất lịch trình (.md)">⬇️</button>
+          <button id="btnPrint" class="glass-icon-btn" title="In / Lưu PDF">🖨️</button>
+        </div>
+      </div>
+
+      <!-- Hero Main Editorial + Floating Glass Widgets Grid -->
+      <div class="hero-grid">
+        <!-- Left: Editorial Typography + Coral Sunset CTA + Top Experiences Glass Card -->
+        <div class="hero-left">
+          <div class="hero-kicker">
+            <span>ĐIỂM ĐẾN</span>
+            <i class="kicker-line"></i>
+          </div>
+
+          <div class="hero-title-row">
+            <h1 id="brandTitle" class="hero-display-title">Hà Nội</h1>
+            <button id="btnEditTripMetaInline" class="glass-icon-btn sm" title="Đổi tiêu đề cho chuyến đi mới">✏️</button>
+          </div>
+
+          <div class="hero-location">
+            <span>📍</span>
+            <span id="brandDestination">Hà Nội, Việt Nam</span>
+          </div>
+
+          <p id="brandSubtitle" class="hero-subtitle">Phố cổ nghìn năm, hồ xanh gió mát và ẩm thực tinh hoa khó quên.</p>
+
+          <div class="hero-cta-row">
+            <button id="btnExploreCta" class="btn-sunset-cta">Khám phá lịch trình →</button>
+            <button id="btnHeroAddAct" class="btn-glass-cta">+ Thêm điểm đến</button>
+          </div>
+
+          <!-- Floating Top Experiences Glass Card -->
+          <div class="glass-card top-exp-card">
+            <div class="glass-card-head">
+              <strong>Trải nghiệm nổi bật</strong>
+              <button class="glass-link-btn" data-jump-tab="itinerary">Xem tất cả →</button>
             </div>
-            <p id="brandSubtitle" class="subtitle">Lịch trình · Ẩm thực · Thuê xe &amp; Xe khách · Khách sạn · Sửa trực tiếp &amp; Đồng bộ GitHub</p>
+            <div id="heroTopExperiences" class="top-exp-list"></div>
           </div>
         </div>
-        <div class="hero-actions">
-          <button id="btnTheme" class="btn btn-ghost" title="Đổi giao diện Sáng / Tối">🌙 Giao diện</button>
-          <button id="btnSyncModal" class="btn btn-secondary" title="Xuất data.js cho GitHub, sao lưu/nhập JSON">🐙 GitHub / Sao lưu</button>
-          <button id="btnExport" class="btn btn-secondary" title="Xuất lịch trình ra file Markdown">⬇️ Xuất .md</button>
-          <button id="btnPrint" class="btn btn-primary" title="In hoặc lưu PDF">🖨️ In / PDF</button>
+
+        <!-- Right: Weather Glass Card + Explore Map Glass Card -->
+        <div class="hero-right">
+          <div class="glass-card weather-card" id="weatherCardTrigger" title="Bấm để chỉnh thông tin thời tiết & điểm đến">
+            <div class="glass-card-label">Thời tiết dự kiến</div>
+            <div class="weather-body">
+              <div class="weather-sun" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="48" height="48">
+                  <circle cx="32" cy="32" r="13" fill="#FBBF24" />
+                  <g stroke="#FDE68A" stroke-width="3" stroke-linecap="round">
+                    <line x1="32" y1="6" x2="32" y2="13" />
+                    <line x1="32" y1="51" x2="32" y2="58" />
+                    <line x1="6" y1="32" x2="13" y2="32" />
+                    <line x1="51" y1="32" x2="58" y2="32" />
+                    <line x1="13.6" y1="13.6" x2="18.5" y2="18.5" />
+                    <line x1="45.5" y1="45.5" x2="50.4" y2="50.4" />
+                    <line x1="50.4" y1="13.6" x2="45.5" y2="18.5" />
+                    <line x1="18.5" y1="45.5" x2="13.6" y2="50.4" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <div id="heroWeatherTemp" class="weather-temp">19°C</div>
+                <div id="heroWeatherCond" class="weather-cond">Se lạnh · Nắng nhẹ</div>
+                <div id="heroWeatherRange" class="weather-range">Cao 22° / Thấp 15°</div>
+              </div>
+            </div>
+          </div>
+
+          <a id="heroMapLink" href="https://www.google.com/maps/search/?api=1&query=H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener" class="glass-card map-card">
+            <div class="glass-card-head">
+              <strong>Mở Bản đồ</strong>
+              <span>→</span>
+            </div>
+            <div class="mini-map-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 96" class="w-full">
+                <path d="M22,68 C48,30 78,24 114,44 C146,62 174,56 198,28 L206,60 C176,84 128,88 86,78 C54,70 34,82 22,68 Z" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                <path d="M58,56 Q108,28 164,40" fill="none" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 4" />
+                <circle cx="58" cy="56" r="5" fill="#FBBF24" stroke="#fff" stroke-width="2" />
+                <circle cx="114" cy="41" r="4.5" fill="#FB7185" stroke="#fff" stroke-width="2" />
+                <path d="M164,18 C158,18 154,22 154,28 C154,35 164,45 164,45 C164,45 174,35 174,28 C174,22 170,18 164,18 Z" fill="#FBBF24" stroke="#fff" stroke-width="1.8" />
+                <circle cx="164" cy="27" r="3" fill="#1E3A8A" />
+              </svg>
+            </div>
+          </a>
         </div>
       </div>
 
-      <!-- Trip Quick Settings Bar -->
-      <div class="trip-bar">
-        <div class="trip-control">
-          <label for="tripDays">Thời lượng (<span id="tripNightsLabel">3N2Đ</span>)</label>
-          <div class="stepper-row">
-            <button type="button" id="btnDecDay" class="stepper-btn" title="Giảm 1 ngày">−</button>
-            <input id="tripDays" type="number" min="1" max="30" value="3" />
-            <button type="button" id="btnIncDay" class="stepper-btn" title="Thêm 1 ngày">+</button>
-          </div>
-        </div>
-        <div class="trip-control">
-          <label for="tripGuests">Số người</label>
-          <input id="tripGuests" type="number" min="1" max="100" value="2" />
-        </div>
-        <div class="trip-control">
-          <label for="tripRooms">Số phòng KS</label>
-          <input id="tripRooms" type="number" min="1" max="50" value="1" />
-        </div>
-        <div class="trip-control">
-          <label for="tripStart">Ngày đi</label>
-          <input id="tripStart" type="date" />
-        </div>
-        <div class="trip-summary-pill">
-          <span class="pill-label">Dự trù / người</span>
-          <strong id="headerPerPerson">0đ</strong>
-        </div>
-        <div class="trip-summary-pill accent">
-          <span class="pill-label">Tổng dự trù</span>
-          <strong id="headerTotalCost">0đ</strong>
-        </div>
+      <!-- Bottom Floating Glass Dock (exact homage to Wanderly bottom bar) -->
+      <div class="hero-dock">
+        <button class="dock-pill" data-jump-tab="hotels">
+          <span class="dock-ico">🏨</span>
+          <span class="dock-copy">
+            <strong>Khách sạn</strong>
+            <small id="dockHotelCount">9 gợi ý</small>
+          </span>
+        </button>
+        <button class="dock-pill" data-jump-tab="food">
+          <span class="dock-ico">🍽️</span>
+          <span class="dock-copy">
+            <strong>Quán ăn ngon</strong>
+            <small id="dockFoodCount">16 địa điểm</small>
+          </span>
+        </button>
+        <button class="dock-pill dock-primary" data-jump-tab="itinerary">
+          <span class="dock-copy">
+            <strong>Lập lịch trình →</strong>
+            <small id="dockTripInfo">3N2Đ · 2 người</small>
+          </span>
+        </button>
+        <button class="dock-pill" data-jump-tab="food" data-jump-wish="true">
+          <span class="dock-ico">🤍</span>
+          <span class="dock-copy">
+            <strong>Đã lưu</strong>
+            <small id="dockWishCount">4 địa điểm</small>
+          </span>
+        </button>
       </div>
-
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs" role="tablist" aria-label="Danh mục chính">
-        <button class="tab-btn active" data-tab="itinerary" role="tab" aria-selected="true">🗺️ Lịch trình</button>
-        <button class="tab-btn" data-tab="food" role="tab" aria-selected="false">🍜 Ẩm thực <span id="wishlistBadge" class="badge-count">0</span></button>
-        <button class="tab-btn" data-tab="transport" role="tab" aria-selected="false">🛵 Thuê xe &amp; Xe khách</button>
-        <button class="tab-btn" data-tab="hotels" role="tab" aria-selected="false">🏨 Khách sạn</button>
-        <button class="tab-btn" data-tab="budget" role="tab" aria-selected="false">💰 Ngân sách &amp; Checklist</button>
-      </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- TAB 1: ITINERARY -->
-      <section id="tab-itinerary" class="tab-panel active">
-        <div class="panel-header">
-          <div>
-            <h2 id="itineraryHeading">Lịch trình khám phá Hà Nội</h2>
-            <p class="muted">Đánh dấu đã đi, bấm ✏️ để sửa địa điểm/giá cả/chủ đề ngày, hoặc thêm hoạt động mới.</p>
+    <!-- TACTILE CREAM WORKSPACE SHEET (Tunis Inspired) -->
+    <div class="tactile-workspace">
+      <!-- Trip Settings & Budget Strip -->
+      <section class="trip-control-sheet">
+        <div class="trip-bar">
+          <div class="trip-control">
+            <label for="tripDays">Thời lượng (<span id="tripNightsLabel">3N2Đ</span>)</label>
+            <div class="stepper-row">
+              <button type="button" id="btnDecDay" class="stepper-btn" title="Giảm 1 ngày">−</button>
+              <input id="tripDays" type="number" min="1" max="30" value="3" />
+              <button type="button" id="btnIncDay" class="stepper-btn" title="Thêm 1 ngày">+</button>
+            </div>
           </div>
-          <div class="panel-actions">
-            <button id="btnAddDayTop" class="btn btn-secondary">+ Thêm ngày</button>
-            <button id="btnAddActivity" class="btn btn-primary">+ Thêm hoạt động</button>
-            <button id="btnResetAll" class="btn btn-ghost" title="Khôi phục toàn bộ dữ liệu từ file data.js">↺ Nạp lại từ data.js</button>
+          <div class="trip-control">
+            <label for="tripGuests">Số người</label>
+            <input id="tripGuests" type="number" min="1" max="100" value="2" />
+          </div>
+          <div class="trip-control">
+            <label for="tripRooms">Số phòng KS</label>
+            <input id="tripRooms" type="number" min="1" max="50" value="1" />
+          </div>
+          <div class="trip-control">
+            <label for="tripStart">Ngày khởi hành</label>
+            <input id="tripStart" type="date" />
+          </div>
+          <div class="trip-summary-pill teal">
+            <span class="pill-label">Dự trù / người</span>
+            <strong id="headerPerPerson">0đ</strong>
+          </div>
+          <div class="trip-summary-pill coral">
+            <span class="pill-label">Tổng dự trù</span>
+            <strong id="headerTotalCost">0đ</strong>
           </div>
         </div>
 
-        <div class="itinerary-toolbar">
-          <div id="dayFilterBar" class="chip-group"></div>
-          <div class="progress-wrap">
-            <span id="progressText" class="muted">Hoàn thành 0/0</span>
-            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-          </div>
+        <!-- Tactile 3D Pastel Quick Tiles (inspired by Tunis Experience tiles) -->
+        <div class="experience-tiles no-print">
+          <button class="exp-tile" data-jump-tab="itinerary">
+            <span class="tile-square tile-teal">🏛️</span>
+            <span>Lịch trình</span>
+          </button>
+          <button class="exp-tile" data-jump-tab="food">
+            <span class="tile-square tile-coral">🍜</span>
+            <span>Ẩm thực</span>
+          </button>
+          <button class="exp-tile" data-jump-tab="transport">
+            <span class="tile-square tile-gold">🛵</span>
+            <span>Thuê xe</span>
+          </button>
+          <button class="exp-tile" data-jump-tab="hotels">
+            <span class="tile-square tile-cobalt">🏨</span>
+            <span>Khách sạn</span>
+          </button>
+          <button class="exp-tile" data-jump-tab="budget">
+            <span class="tile-square tile-plum">💰</span>
+            <span>Ngân sách</span>
+          </button>
         </div>
-
-        <div id="itineraryList" class="timeline-container"></div>
       </section>
 
-      <!-- TAB 2: FOOD -->
-      <section id="tab-food" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 id="foodHeading">Bản đồ Ẩm thực &amp; Quán ăn ngon Hà Nội</h2>
-            <p class="muted">Thêm, sửa địa chỉ/giá món ăn trực tiếp, lưu món muốn ăn hoặc chèn thẳng vào lịch trình.</p>
-          </div>
-          <div class="panel-actions">
-            <div class="search-box">
-              <input id="foodSearch" type="search" placeholder="Tìm phở, bún chả, cà phê, Hoàn Kiếm..." />
-            </div>
-            <button id="btnAddFood" class="btn btn-primary">+ Thêm quán ăn</button>
-          </div>
-        </div>
-
-        <div class="chip-group" id="foodCategoryBar">
-          <button class="chip active" data-cat="all">Tất cả</button>
-          <button class="chip" data-cat="pho-bun">Phở &amp; Bún</button>
-          <button class="chip" data-cat="specialty">Đặc sản Hà Nội</button>
-          <button class="chip" data-cat="michelin">Michelin / Nhà hàng</button>
-          <button class="chip" data-cat="cafe">Cà phê trứng</button>
-          <button class="chip" data-cat="snack">Ăn vặt &amp; Đêm</button>
-          <button class="chip" data-cat="wishlist">❤️ Đã lưu (<span id="wishChipCount">0</span>)</button>
-        </div>
-
-        <div id="foodGrid" class="card-grid"></div>
-      </section>
-
-      <!-- TAB 3: TRANSPORT -->
-      <section id="tab-transport" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2>Thuê xe máy, Ô tô &amp; Thuê xe khách / Limousine</h2>
-            <p class="muted">Thêm/sửa nhà xe, cập nhật giá thuê và chọn phương án để tự tính vào ngân sách.</p>
-          </div>
-          <div class="panel-actions">
-            <button id="btnAddTransport" class="btn btn-primary">+ Thêm chỗ thuê xe</button>
-          </div>
-        </div>
-
-        <div class="chip-group" id="transportCategoryBar">
-          <button class="chip active" data-tcat="motorbike">🛵 Thuê xe máy</button>
-          <button class="chip" data-tcat="car">🚗 Ô tô tự lái &amp; Sân bay</button>
-          <button class="chip" data-tcat="coach">🚌 Thuê xe khách đoàn &amp; Limousine</button>
-        </div>
-
-        <div class="calc-card">
-          <div class="calc-head">
-            <h3>🧮 Ước tính chi phí di chuyển (tự cộng vào Ngân sách)</h3>
-            <span class="muted">Bạn có thể chọn 1 đơn vị bên dưới hoặc nhập trực tiếp đơn giá/ngày</span>
-          </div>
-          <div class="calc-grid">
+      <!-- MAIN TAB PANELS -->
+      <main id="workspaceAnchor" class="main-content">
+        <!-- TAB 1: ITINERARY -->
+        <section id="tab-itinerary" class="tab-panel active">
+          <div class="panel-header">
             <div>
-              <label for="calcTransportName">Phương án di chuyển đang chọn</label>
-              <input id="calcTransportName" type="text" placeholder="VD: Thuê xe máy MOTOGO" />
+              <h2 id="itineraryHeading" class="serif-heading">Lịch trình khám phá Hà Nội</h2>
+              <p class="muted">Đánh dấu đã đi, bấm ✏️ sửa địa điểm/giá cả/chủ đề ngày hoặc thêm ngày mới tới 30 ngày.</p>
             </div>
+            <div class="panel-actions">
+              <button id="btnAddDayTop" class="btn btn-teal-soft">+ Thêm ngày</button>
+              <button id="btnAddActivity" class="btn btn-coral">+ Thêm hoạt động</button>
+              <button id="btnResetAll" class="btn btn-ghost" title="Khôi phục toàn bộ dữ liệu từ file data.js">↺ Nạp lại gốc</button>
+            </div>
+          </div>
+
+          <div class="itinerary-toolbar">
+            <div id="dayFilterBar" class="chip-group"></div>
+            <div class="progress-wrap">
+              <span id="progressText" class="muted">Hoàn thành 0/0</span>
+              <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div id="itineraryList" class="timeline-container"></div>
+        </section>
+
+        <!-- TAB 2: FOOD -->
+        <section id="tab-food" class="tab-panel">
+          <div class="panel-header">
             <div>
-              <label for="calcTransportUnitPrice">Đơn giá / ngày hoặc chuyến (VNĐ)</label>
-              <input id="calcTransportUnitPrice" type="number" min="0" step="1" value="150000" />
+              <h2 id="foodHeading" class="serif-heading">Bản đồ Ẩm thực &amp; Quán ăn ngon Hà Nội</h2>
+              <p class="muted">Thêm, sửa địa chỉ/giá món ăn trực tiếp, lưu món muốn ăn hoặc chèn thẳng vào lịch trình.</p>
             </div>
-            <div>
-              <label for="calcTransportQty">Số lượt (xe × ngày)</label>
-              <input id="calcTransportQty" type="number" min="0" max="50" value="2" />
-            </div>
-            <div>
-              <label for="calcIntercity">Vé xe khách/Limo khứ hồi (1 người)</label>
-              <input id="calcIntercity" type="number" min="0" step="1" value="0" />
-            </div>
-            <div class="calc-result">
-              <span class="muted">Tổng di chuyển cả đoàn</span>
-              <strong id="calcTransportTotal">0đ</strong>
-            </div>
-          </div>
-        </div>
-
-        <div id="transportGrid" class="card-grid single-col-md"></div>
-      </section>
-
-      <!-- TAB 4: HOTELS -->
-      <section id="tab-hotels" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2 id="hotelHeading">Gợi ý Khách sạn &amp; Lưu trú tại Hà Nội</h2>
-            <p class="muted">Thêm/sửa khách sạn, giá phòng theo đêm và chọn 1 nơi để cộng vào ngân sách.</p>
-          </div>
-          <div class="panel-actions">
-            <button id="btnAddHotel" class="btn btn-primary">+ Thêm khách sạn</button>
-          </div>
-        </div>
-
-        <div class="chip-group" id="hotelFilterBar">
-          <button class="chip active" data-hfilter="all">Tất cả</button>
-          <button class="chip" data-hfilter="budget">Tiết kiệm</button>
-          <button class="chip" data-hfilter="mid">Tầm trung 4★</button>
-          <button class="chip" data-hfilter="upscale">Cao cấp</button>
-          <button class="chip" data-hfilter="luxury">5★ Sang trọng</button>
-          <button class="chip" data-hfilter="homestay">Homestay / Căn hộ</button>
-        </div>
-
-        <div id="selectedHotelBanner" class="selected-banner hidden"></div>
-        <div id="hotelGrid" class="card-grid"></div>
-      </section>
-
-      <!-- TAB 5: BUDGET & CHECKLIST -->
-      <section id="tab-budget" class="tab-panel">
-        <div class="panel-header">
-          <div>
-            <h2>Dự trù Ngân sách, Checklist &amp; Mẹo du lịch</h2>
-            <p class="muted">Tự động cập nhật từ Lịch trình, Khách sạn và Phương tiện bạn đã chọn.</p>
-          </div>
-        </div>
-
-        <div class="budget-layout">
-          <div class="panel-card">
-            <h3>💰 Chi tiết ngân sách chuyến đi</h3>
-            <div class="kpi-row">
-              <div class="kpi">
-                <span class="muted">Tổng chi phí đoàn</span>
-                <strong id="budgetGrandTotal">0đ</strong>
+            <div class="panel-actions">
+              <div class="search-box">
+                <input id="foodSearch" type="search" placeholder="Tìm phở, bún chả, cà phê, Hoàn Kiếm..." />
               </div>
-              <div class="kpi highlight">
-                <span class="muted">Trung bình / người</span>
-                <strong id="budgetPerPerson">0đ</strong>
-              </div>
-            </div>
-
-            <div id="budgetBreakdown" class="breakdown-list"></div>
-
-            <div class="extra-budget-row">
-              <label for="extraBudget">Chi phí phát sinh / Mua quà thêm (cả đoàn):</label>
-              <input id="extraBudget" type="number" min="0" step="1" value="500000" />
+              <button id="btnAddFood" class="btn btn-coral">+ Thêm quán ăn</button>
             </div>
           </div>
 
-          <div class="stack-col">
+          <div class="chip-group" id="foodCategoryBar">
+            <button class="chip active" data-cat="all">Tất cả</button>
+            <button class="chip" data-cat="pho-bun">Phở &amp; Bún</button>
+            <button class="chip" data-cat="specialty">Đặc sản địa phương</button>
+            <button class="chip" data-cat="michelin">Michelin / Nhà hàng</button>
+            <button class="chip" data-cat="cafe">Cà phê &amp; Trà</button>
+            <button class="chip" data-cat="snack">Ăn vặt &amp; Đêm</button>
+            <button class="chip" data-cat="wishlist">❤️ Đã lưu (<span id="wishChipCount">0</span>)</button>
+          </div>
+
+          <div id="foodGrid" class="card-grid"></div>
+        </section>
+
+        <!-- TAB 3: TRANSPORT -->
+        <section id="tab-transport" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="serif-heading">Thuê xe máy, Ô tô &amp; Xe khách / Limousine</h2>
+              <p class="muted">Thêm/sửa nhà xe, cập nhật giá thuê và chọn phương án để tự tính vào ngân sách.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="btnAddTransport" class="btn btn-coral">+ Thêm chỗ thuê xe</button>
+            </div>
+          </div>
+
+          <div class="chip-group" id="transportCategoryBar">
+            <button class="chip active" data-tcat="motorbike">🛵 Thuê xe máy</button>
+            <button class="chip" data-tcat="car">🚗 Ô tô tự lái &amp; Sân bay</button>
+            <button class="chip" data-tcat="coach">🚌 Thuê xe khách đoàn &amp; Limousine</button>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-head">
+              <h3>🧮 Ước tính chi phí di chuyển (tự cộng vào Ngân sách)</h3>
+              <span class="muted">Chọn 1 đơn vị bên dưới hoặc nhập trực tiếp đơn giá</span>
+            </div>
+            <div class="calc-grid">
+              <div>
+                <label for="calcTransportName">Phương án di chuyển đang chọn</label>
+                <input id="calcTransportName" type="text" placeholder="VD: Thuê xe máy MOTOGO" />
+              </div>
+              <div>
+                <label for="calcTransportUnitPrice">Đơn giá / ngày hoặc chuyến (VNĐ)</label>
+                <input id="calcTransportUnitPrice" type="number" min="0" step="1" value="150000" />
+              </div>
+              <div>
+                <label for="calcTransportQty">Số lượt (xe × ngày)</label>
+                <input id="calcTransportQty" type="number" min="0" max="50" value="2" />
+              </div>
+              <div>
+                <label for="calcIntercity">Vé xe khách/Limo khứ hồi (1 người)</label>
+                <input id="calcIntercity" type="number" min="0" step="1" value="0" />
+              </div>
+              <div class="calc-result">
+                <span class="muted">Tổng di chuyển cả đoàn</span>
+                <strong id="calcTransportTotal">0đ</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="transportGrid" class="card-grid single-col-md"></div>
+        </section>
+
+        <!-- TAB 4: HOTELS -->
+        <section id="tab-hotels" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="hotelHeading" class="serif-heading">Gợi ý Khách sạn &amp; Lưu trú tại Hà Nội</h2>
+              <p class="muted">Thêm/sửa khách sạn, giá phòng theo đêm và chọn 1 nơi để cộng vào ngân sách.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="btnAddHotel" class="btn btn-coral">+ Thêm khách sạn</button>
+            </div>
+          </div>
+
+          <div class="chip-group" id="hotelFilterBar">
+            <button class="chip active" data-hfilter="all">Tất cả</button>
+            <button class="chip" data-hfilter="budget">Tiết kiệm</button>
+            <button class="chip" data-hfilter="mid">Tầm trung 4★</button>
+            <button class="chip" data-hfilter="upscale">Cao cấp</button>
+            <button class="chip" data-hfilter="luxury">5★ Sang trọng</button>
+            <button class="chip" data-hfilter="homestay">Homestay / Căn hộ</button>
+          </div>
+
+          <div id="selectedHotelBanner" class="selected-banner hidden"></div>
+          <div id="hotelGrid" class="card-grid"></div>
+        </section>
+
+        <!-- TAB 5: BUDGET & CHECKLIST -->
+        <section id="tab-budget" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="serif-heading">Dự trù Ngân sách, Checklist &amp; Cẩm nang</h2>
+              <p class="muted">Tự động cập nhật từ Lịch trình, Khách sạn và Phương tiện bạn đã chọn.</p>
+            </div>
+          </div>
+
+          <div class="budget-layout">
             <div class="panel-card">
-              <div class="card-header-inline">
-                <h3>🎒 Checklist hành lý &amp; Đặt trước</h3>
-                <span id="packingProgress" class="badge-soft">0/0</span>
+              <h3>💰 Chi tiết ngân sách chuyến đi</h3>
+              <div class="kpi-row">
+                <div class="kpi">
+                  <span class="muted">Tổng chi phí đoàn</span>
+                  <strong id="budgetGrandTotal">0đ</strong>
+                </div>
+                <div class="kpi highlight">
+                  <span class="muted">Trung bình / người</span>
+                  <strong id="budgetPerPerson">0đ</strong>
+                </div>
               </div>
-              <div id="packingList" class="checklist"></div>
-              <form id="addPackingForm" class="inline-add-form">
-                <input id="newPackingInput" type="text" placeholder="Thêm đồ cần mang (vd: máy ảnh, thuốc say xe)..." />
-                <button type="submit" class="btn btn-secondary">Thêm</button>
-              </form>
+
+              <div id="budgetBreakdown" class="breakdown-list"></div>
+
+              <div class="extra-budget-row">
+                <label for="extraBudget">Chi phí phát sinh / Mua quà thêm (cả đoàn):</label>
+                <input id="extraBudget" type="number" min="0" step="1" value="500000" />
+              </div>
             </div>
 
-            <div class="panel-card">
-              <div class="card-header-inline">
-                <h3 id="tipsHeading">💡 Mẹo du lịch Hà Nội</h3>
-                <button id="btnAddTip" class="btn btn-secondary btn-sm">+ Thêm mẹo</button>
+            <div class="stack-col">
+              <div class="panel-card">
+                <div class="card-header-inline">
+                  <h3>🎒 Checklist hành lý &amp; Đặt trước</h3>
+                  <span id="packingProgress" class="badge-soft">0/0</span>
+                </div>
+                <div id="packingList" class="checklist"></div>
+                <form id="addPackingForm" class="inline-add-form">
+                  <input id="newPackingInput" type="text" placeholder="Thêm đồ cần mang (vd: máy ảnh, thuốc say xe)..." />
+                  <button type="submit" class="btn btn-teal-soft">Thêm</button>
+                </form>
               </div>
-              <div id="tipsList" class="tips-list"></div>
+
+              <div class="panel-card">
+                <div class="card-header-inline">
+                  <h3 id="tipsHeading">💡 Mẹo du lịch Hà Nội</h3>
+                  <button id="btnAddTip" class="btn btn-teal-soft btn-sm">+ Thêm mẹo</button>
+                </div>
+                <div id="tipsList" class="tips-list"></div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
 
     <footer class="app-footer">
-      <span>Mọi chỉnh sửa được lưu tự động trên trình duyệt. Muốn áp dụng cho mọi thiết bị trên GitHub Pages, vào <strong>🐙 GitHub / Sao lưu → Xuất data.js</strong> và thay thế file <code>data.js</code> trên repo GitHub.</span>
+      <span>Dữ liệu tự lưu trên thiết bị. Muốn cập nhật cho mọi máy qua GitHub Pages, bấm <strong>🐙 GitHub → Tải file data.js</strong> và upload đè lên repo.</span>
     </footer>
   </div>
+
+  <!-- MOBILE FLOATING TEAL CAPSULE DOCK (Tunis Inspired) -->
+  <nav class="mobile-bottom-dock no-print" aria-label="Điều hướng di động">
+    <button class="mob-tab active" data-tab="itinerary" title="Lịch trình">🏛️</button>
+    <button class="mob-tab" data-tab="food" title="Ẩm thực">🍜</button>
+    <button class="mob-tab" data-tab="transport" title="Thuê xe">🛵</button>
+    <button class="mob-tab" data-tab="hotels" title="Khách sạn">🏨</button>
+    <button class="mob-tab" data-tab="budget" title="Ngân sách">💰</button>
+  </nav>
 
   <!-- MODAL 1: Activity -->
   <div id="activityModal" class="modal hidden" role="dialog" aria-modal="true">
@@ -284,13 +454,7 @@
         <div class="form-row">
           <div>
             <label for="actDay">Ngày</label>
-            <select id="actDay" required>
-              <option value="1">Ngày 1</option>
-              <option value="2">Ngày 2</option>
-              <option value="3">Ngày 3</option>
-              <option value="4">Ngày 4</option>
-              <option value="5">Ngày 5</option>
-            </select>
+            <select id="actDay" required></select>
           </div>
           <div>
             <label for="actTime">Giờ</label>
@@ -323,7 +487,7 @@
         </div>
         <div class="form-group">
           <label for="actAddress">Địa chỉ cụ thể</label>
-          <input id="actAddress" type="text" placeholder="VD: 13 Lò Đúc, Hai Bà Trưng, Hà Nội" />
+          <input id="actAddress" type="text" placeholder="VD: 13 Lò Đúc, Hai Bà Trưng" />
         </div>
         <div class="form-group">
           <label for="actNote">Ghi chú / Mẹo nhỏ</label>
@@ -331,7 +495,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="activityModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu hoạt động</button>
+          <button type="submit" class="btn btn-coral">Lưu hoạt động</button>
         </div>
       </form>
     </div>
@@ -356,9 +520,9 @@
             <label for="foodCategory">Nhóm món</label>
             <select id="foodCategory">
               <option value="pho-bun">Phở &amp; Bún</option>
-              <option value="specialty">Đặc sản Hà Nội</option>
+              <option value="specialty">Đặc sản địa phương</option>
               <option value="michelin">Michelin / Nhà hàng</option>
-              <option value="cafe">Cà phê trứng</option>
+              <option value="cafe">Cà phê &amp; Trà</option>
               <option value="snack">Ăn vặt &amp; Đêm</option>
             </select>
           </div>
@@ -403,7 +567,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="foodModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu quán ăn</button>
+          <button type="submit" class="btn btn-coral">Lưu quán ăn</button>
         </div>
       </form>
     </div>
@@ -466,7 +630,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="transportModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu dịch vụ xe</button>
+          <button type="submit" class="btn btn-coral">Lưu dịch vụ xe</button>
         </div>
       </form>
     </div>
@@ -538,7 +702,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="hotelModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu khách sạn</button>
+          <button type="submit" class="btn btn-coral">Lưu khách sạn</button>
         </div>
       </form>
     </div>
@@ -564,7 +728,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="tipModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu mẹo</button>
+          <button type="submit" class="btn btn-coral">Lưu mẹo</button>
         </div>
       </form>
     </div>
@@ -582,15 +746,15 @@
         <div class="sync-box highlight-box">
           <strong>1. Cập nhật cố định lên GitHub Pages (cho mọi điện thoại &amp; bạn bè)</strong>
           <p class="muted">Sau khi chỉnh sửa địa điểm, giá cả trên giao diện web này, bấm nút dưới để tải file <code>data.js</code> mới nhất, rồi kéo thả thay thế file <code>data.js</code> trong repo GitHub của bạn.</p>
-          <button id="btnExportDataJs" class="btn btn-primary">📄 Tải file data.js mới (dùng cho GitHub)</button>
+          <button id="btnExportDataJs" class="btn btn-coral">📄 Tải file data.js mới (dùng cho GitHub)</button>
         </div>
 
         <div class="sync-box">
           <strong>2. Sao lưu / Chuyển nhanh dữ liệu giữa máy tính &amp; điện thoại</strong>
-          <p class="muted">Xuất toàn bộ kế hoạch (gồm cả mục đã tick, số người, khách sạn đang chọn) sang file <code>.json</code> hoặc nạp file đã lưu.</p>
+          <p class="muted">Xuất toàn bộ kế hoạch sang file <code>.json</code> hoặc nạp file đã lưu.</p>
           <div class="panel-actions">
-            <button id="btnExportJson" class="btn btn-secondary">💾 Tải file sao lưu (.json)</button>
-            <label class="btn btn-secondary" style="cursor:pointer;">
+            <button id="btnExportJson" class="btn btn-teal-soft">💾 Tải sao lưu (.json)</button>
+            <label class="btn btn-teal-soft" style="cursor:pointer;">
               📂 Nhập file (.json)
               <input id="inputImportJson" type="file" accept=".json" style="display:none;" />
             </label>
@@ -599,8 +763,8 @@
 
         <div class="sync-box">
           <strong>3. Bắt đầu chuyến du lịch mới (xóa dữ liệu mẫu hiện tại)</strong>
-          <p class="muted">Xóa trống danh sách điểm đến, quán ăn, xe, khách sạn để tự nhập mới hoàn toàn cho chuyến đi tiếp theo (Đà Lạt, Đà Nẵng, Phú Quốc...).</p>
-          <button id="btnNewBlankTrip" class="btn btn-secondary">✨ Tạo chuyến đi trống mới</button>
+          <p class="muted">Xóa trống danh sách điểm đến, quán ăn, xe, khách sạn để tự lập chuyến đi mới (Đà Lạt, Đà Nẵng, Phú Quốc...).</p>
+          <button id="btnNewBlankTrip" class="btn btn-teal-soft">✨ Tạo chuyến đi trống mới</button>
         </div>
 
         <div class="sync-box">
@@ -612,36 +776,54 @@
     </div>
   </div>
 
-  <!-- MODAL 7: Edit Trip Title & Info -->
+  <!-- MODAL 7: Edit Trip Title, Cover Image & Weather -->
   <div id="tripMetaModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close-modal="tripMetaModal"></div>
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3>✏️ Chỉnh sửa tiêu đề &amp; thông tin chuyến đi</h3>
+        <h3>✏️ Tùy chỉnh Tiêu đề, Ảnh nền &amp; Thời tiết</h3>
         <button class="icon-btn" data-close-modal="tripMetaModal" aria-label="Đóng">✕</button>
       </div>
       <form id="tripMetaForm" class="modal-body">
-        <div class="form-group">
-          <label for="metaTitle">Tiêu đề chính của App / Chuyến đi *</label>
-          <input id="metaTitle" type="text" required placeholder="VD: Du lịch Đà Lạt 4N3Đ · Nhóm bạn thân" />
-        </div>
         <div class="form-row two">
           <div>
-            <label for="metaDestination">Điểm đến (dùng cho tiêu đề mục &amp; Google Maps) *</label>
-            <input id="metaDestination" type="text" required placeholder="VD: Đà Lạt, Đà Nẵng, Phú Quốc..." />
+            <label for="metaTitle">Tiêu đề chính lớn (trên ảnh bìa) *</label>
+            <input id="metaTitle" type="text" required placeholder="VD: Hà Nội / Đà Lạt / Phú Quốc" />
           </div>
           <div>
-            <label for="metaBadge">Ký hiệu logo (1–3 ký tự hoặc emoji)</label>
-            <input id="metaBadge" type="text" maxlength="4" placeholder="VD: ĐL, ĐN, ✈️" />
+            <label for="metaBadge">Ký hiệu logo (1–3 ký tự / emoji)</label>
+            <input id="metaBadge" type="text" maxlength="4" placeholder="VD: HN, ĐL, ✈️" />
           </div>
         </div>
         <div class="form-group">
-          <label for="metaSubtitle">Mô tả phụ (dòng chữ nhỏ dưới tiêu đề)</label>
-          <input id="metaSubtitle" type="text" placeholder="VD: Lịch trình · Ẩm thực · Thuê xe · Khách sạn · Ngân sách" />
+          <label for="metaDestination">Địa điểm (dùng cho bản đồ Google Maps &amp; tiêu đề mục) *</label>
+          <input id="metaDestination" type="text" required placeholder="VD: Hà Nội, Việt Nam" />
+        </div>
+        <div class="form-group">
+          <label for="metaSubtitle">Mô tả cảm hứng dưới tiêu đề</label>
+          <input id="metaSubtitle" type="text" placeholder="VD: Phố cổ nghìn năm, hồ xanh gió mát..." />
+        </div>
+        <div class="form-group">
+          <label for="metaCoverImage">Link ảnh nền bìa (để <code>./hero-hanoi.jpg</code> hoặc dán URL ảnh điểm đến mới)</label>
+          <input id="metaCoverImage" type="text" placeholder="./hero-hanoi.jpg hoặc https://..." />
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="metaWeatherTemp">Nhiệt độ</label>
+            <input id="metaWeatherTemp" type="text" placeholder="19°C" />
+          </div>
+          <div>
+            <label for="metaWeatherCond">Trạng thái</label>
+            <input id="metaWeatherCond" type="text" placeholder="Se lạnh · Nắng nhẹ" />
+          </div>
+          <div>
+            <label for="metaWeatherRange">Cao / Thấp</label>
+            <input id="metaWeatherRange" type="text" placeholder="Cao 22° / Thấp 15°" />
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="tripMetaModal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Lưu tiêu đề</button>
+          <button type="submit" class="btn btn-coral">Lưu giao diện chuyến đi</button>
         </div>
       </form>
     </div>

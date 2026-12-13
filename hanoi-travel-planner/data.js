@@ -1,9 +1,9 @@
 // ============================================================================
-// DỮ LIỆU GỐC - HÀ NỘI TRAVEL PLANNER (Xuất từ Web App lúc 13:42:58 13/12/2026)
+// DỮ LIỆU GỐC - HÀ NỘI TRAVEL PLANNER (Xuất từ Web App lúc 13:59:40 13/12/2026)
 // Thay thế file data.js trên GitHub repository để cập nhật cho mọi thiết bị!
 // ============================================================================
 
-const DATA_VERSION = "2026-12-13-06:42:58";
+const DATA_VERSION = "2026-12-13-06:59:40";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -28,7 +28,7 @@ const HANOI_DATA = {
       "category": "food",
       "title": "Ăn sáng Phở Bò Gia Truyền",
       "area": "Hoàn Kiếm",
-      "cost": 70000,
+      "cost": 55000,
       "address": "49 Bát Đàn, Hoàn Kiếm, Hà Nội",
       "note": "Quán phở xếp hàng tự bưng trứ danh. Nên gọi tái nạm hoặc tái chín, thêm quẩy giòn.",
       "done": false
@@ -332,9 +332,34 @@ const HANOI_DATA = {
       "cost": 50000,
       "note": "Lên tầng 2 quán cà phê cổ ngắm Hồ Gươm lần cuối. Ra sân bay Nội Bài nên đi trước giờ bay 2.5–3 tiếng.",
       "done": false
+    },
+    {
+      "id": "act-1797145144162",
+      "day": 1,
+      "time": "09:00",
+      "category": "food",
+      "title": "Test",
+      "area": "Hoàn Kiếm",
+      "cost": 50000,
+      "address": "",
+      "note": "",
+      "done": false
     }
   ],
   "foods": [
+    {
+      "id": "f-1797145119247",
+      "name": "Test",
+      "category": "pho-bun",
+      "dish": "Test",
+      "badge": "",
+      "area": "Hoàn Kiếm",
+      "hours": "07:00 – 21:00",
+      "address": "",
+      "price": "50.000 – 80.000đ",
+      "costNum": 65000,
+      "desc": ""
+    },
     {
       "id": "f1",
       "name": "Phở Bò Gia Truyền Bát Đàn",

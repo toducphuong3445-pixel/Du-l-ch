@@ -18,6 +18,37 @@ const TIER_DEFAULT_LABELS = {
   homestay: "Homestay / Căn hộ"
 };
 
+const DEFAULT_FOOD_CATEGORIES = [
+  { id: "breakfast", label: "🌅 Ăn sáng" },
+  { id: "lunch", label: "☀️ Ăn trưa" },
+  { id: "dinner", label: "🌙 Ăn tối" },
+  { id: "cafe", label: "☕ Cà phê & Trà" },
+  { id: "snack", label: "🍡 Ăn vặt & Đêm" }
+];
+
+const LEGACY_FOOD_CAT_MAP = {
+  "pho-bun": "breakfast",
+  "specialty": "lunch",
+  "michelin": "dinner"
+};
+
+function normalizeFoodCategories(cats) {
+  if (Array.isArray(cats) && cats.length) {
+    return cats.filter((c) => c && c.id && c.label).map((c) => ({ id: String(c.id), label: String(c.label) }));
+  }
+  return clone(DEFAULT_FOOD_CATEGORIES);
+}
+
+function migrateFoodItemCategories(foods, cats) {
+  const validIds = new Set(cats.map((c) => c.id));
+  const fallbackId = cats[0]?.id || "breakfast";
+  return (foods || []).map((f) => {
+    if (validIds.has(f.category)) return f;
+    const mapped = LEGACY_FOOD_CAT_MAP[f.category];
+    return { ...f, category: mapped && validIds.has(mapped) ? mapped : fallbackId };
+  });
+}
+
 const clone = (obj) => JSON.parse(JSON.stringify(obj));
 const formatVND = (amount) => Math.round(Number(amount) || 0).toLocaleString("vi-VN") + "đ";
 const escapeHtml = (str) => String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -64,7 +95,8 @@ function defaultState() {
 
     dayThemes: clone(HANOI_DATA.dayThemes || {}),
     itinerary: clone(HANOI_DATA.defaultItinerary || []),
-    foods: clone(HANOI_DATA.foods || []),
+    foodCategories: normalizeFoodCategories(HANOI_DATA.foodCategories),
+    foods: migrateFoodItemCategories(clone(HANOI_DATA.foods || []), normalizeFoodCategories(HANOI_DATA.foodCategories)),
     transport: clone(HANOI_DATA.transport || { motorbike: [], car: [], coach: [] }),
     hotels: clone(HANOI_DATA.hotels || []),
     packing: clone(HANOI_DATA.packingChecklist || []),
@@ -87,9 +119,13 @@ function loadState() {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const base = defaultState();
+    const mergedCats = normalizeFoodCategories(parsed.foodCategories || base.foodCategories);
+    const mergedFoods = migrateFoodItemCategories(parsed.foods || base.foods, mergedCats);
     return {
       ...base,
       ...parsed,
+      foodCategories: mergedCats,
+      foods: mergedFoods,
       tripMeta: { ...base.tripMeta, ...(parsed.tripMeta || {}) }
     };
   } catch {
@@ -233,7 +269,8 @@ function updateHeaderStats() {
   document.getElementById("headerTotalCost").textContent = formatVND(s.grandTotal);
   const validWishCount = state.wishlist.filter((id) => state.foods.some((f) => f.id === id)).length;
   document.getElementById("wishlistBadge").textContent = validWishCount;
-  document.getElementById("wishChipCount").textContent = validWishCount;
+  const wishChipEl = document.getElementById("wishChipCount");
+  if (wishChipEl) wishChipEl.textContent = validWishCount;
 
   // Bottom Hero Dock dynamic counts
   document.getElementById("dockHotelCount").textContent = `${state.hotels.length} gợi ý`;
@@ -321,29 +358,52 @@ function renderItinerary() {
 }
 
 // --- RENDER FOOD ---
+function getFoodCategoryLabel(catId) {
+  const found = (state.foodCategories || []).find((c) => c.id === catId);
+  return found ? found.label : catId;
+}
+
+function renderFoodCategoryBar() {
+  const bar = document.getElementById("foodCategoryBar");
+  const cats = state.foodCategories || DEFAULT_FOOD_CATEGORIES;
+  const validWishCount = state.wishlist.filter((id) => state.foods.some((f) => f.id === id)).length;
+
+  if (state.activeFoodCat !== "all" && state.activeFoodCat !== "wishlist" && !cats.some((c) => c.id === state.activeFoodCat)) {
+    state.activeFoodCat = "all";
+  }
+
+  let html = `<button class="chip ${state.activeFoodCat === "all" ? "active" : ""}" data-cat="all">Tất cả</button>`;
+  html += cats.map((c) => `<button class="chip ${state.activeFoodCat === c.id ? "active" : ""}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`).join("");
+  html += `<button class="chip ${state.activeFoodCat === "wishlist" ? "active" : ""}" data-cat="wishlist">❤️ Đã lưu (<span id="wishChipCount">${validWishCount}</span>)</button>`;
+  html += `<button class="chip" data-action="manage-food-cats" title="Đổi tên, thêm hoặc xóa mục quán ăn">✏️ Sửa mục</button>`;
+  bar.innerHTML = html;
+}
+
 function renderFood() {
+  renderFoodCategoryBar();
   const grid = document.getElementById("foodGrid");
   const q = state.foodQuery.trim().toLowerCase();
   const cat = state.activeFoodCat;
-  document.querySelectorAll("#foodCategoryBar .chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === cat));
 
   const list = state.foods.filter((f) => {
     if (cat === "wishlist" && !state.wishlist.includes(f.id)) return false;
     if (cat !== "all" && cat !== "wishlist" && f.category !== cat) return false;
-    if (q && !`${f.name} ${f.dish} ${f.area} ${f.address} ${f.desc}`.toLowerCase().includes(q)) return false;
+    if (q && !`${f.name} ${f.dish} ${f.area} ${f.address} ${f.desc} ${getFoodCategoryLabel(f.category)}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
   if (!list.length) {
-    grid.innerHTML = `<div class="panel-card"><p class="muted">Chưa có quán ăn nào khớp bộ lọc. Bạn có thể bấm "+ Thêm quán ăn".</p></div>`;
+    grid.innerHTML = `<div class="panel-card"><p class="muted">Chưa có quán ăn nào trong mục này. Bạn có thể bấm "+ Thêm quán ăn".</p></div>`;
     return;
   }
 
   grid.innerHTML = list.map((f) => {
     const wished = state.wishlist.includes(f.id);
+    const catLabel = getFoodCategoryLabel(f.category);
     return `
       <article class="item-card">
         <div>
+          <span class="food-cat-pill">${escapeHtml(catLabel)}</span>
           <div class="card-top-row">
             <h3>${escapeHtml(f.name)}</h3>
             ${f.badge ? `<span class="card-badge">${escapeHtml(f.badge)}</span>` : ""}
@@ -629,11 +689,20 @@ function openActivityModal(activity = null) {
   document.getElementById("actTitle").focus();
 }
 
+function syncFoodCategoryOptions(selectedId) {
+  const sel = document.getElementById("foodCategory");
+  const cats = state.foodCategories || DEFAULT_FOOD_CATEGORIES;
+  sel.innerHTML = cats.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join("");
+  if (selectedId && cats.some((c) => c.id === selectedId)) sel.value = selectedId;
+  else if (cats[0]) sel.value = cats[0].id;
+}
+
 function openFoodModal(food = null) {
+  const defaultCat = food?.category || (state.activeFoodCat !== "all" && state.activeFoodCat !== "wishlist" ? state.activeFoodCat : (state.foodCategories[0]?.id || "breakfast"));
+  syncFoodCategoryOptions(defaultCat);
   document.getElementById("foodModalTitle").textContent = food ? "Chỉnh sửa quán ăn" : "Thêm quán ăn mới";
   document.getElementById("foodId").value = food?.id || "";
   document.getElementById("foodName").value = food?.name || "";
-  document.getElementById("foodCategory").value = food?.category || "pho-bun";
   document.getElementById("foodDish").value = food?.dish || "";
   document.getElementById("foodBadge").value = food?.badge || "";
   document.getElementById("foodArea").value = food?.area || "";
@@ -643,6 +712,24 @@ function openFoodModal(food = null) {
   document.getElementById("foodCostNum").value = food?.costNum ?? 65000;
   document.getElementById("foodDesc").value = food?.desc || "";
   openModal("foodModal");
+}
+
+let draftFoodCats = [];
+function renderFoodCatsEditor() {
+  const listEl = document.getElementById("foodCatsEditorList");
+  listEl.innerHTML = draftFoodCats.map((c, idx) => `
+    <div class="cat-editor-row" data-cat-idx="${idx}">
+      <input type="text" value="${escapeHtml(c.label)}" data-cat-input="${idx}" required placeholder="Tên mục (VD: 🌅 Ăn sáng)" />
+      <button type="button" class="icon-btn" data-cat-remove="${idx}" title="Xóa mục này">🗑️</button>
+    </div>
+  `).join("");
+}
+
+function openFoodCatsModal() {
+  draftFoodCats = clone(state.foodCategories || DEFAULT_FOOD_CATEGORIES);
+  renderFoodCatsEditor();
+  document.getElementById("newFoodCatInput").value = "";
+  openModal("foodCatsModal");
 }
 
 function openTransportModal(item = null, cat = null) {
@@ -723,6 +810,7 @@ function exportDataJsForGitHub() {
     defaultTripDays: state.tripDays,
     dayThemes: state.dayThemes,
     defaultItinerary: state.itinerary,
+    foodCategories: state.foodCategories,
     foods: state.foods,
     transport: state.transport,
     hotels: state.hotels,
@@ -969,10 +1057,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Food events
   document.getElementById("btnAddFood").addEventListener("click", () => openFoodModal());
+  document.getElementById("btnManageFoodCats").addEventListener("click", openFoodCatsModal);
   document.getElementById("foodSearch").addEventListener("input", (e) => { state.foodQuery = e.target.value; renderFood(); });
   document.getElementById("foodCategoryBar").addEventListener("click", (e) => {
+    if (e.target.closest('[data-action="manage-food-cats"]')) {
+      openFoodCatsModal();
+      return;
+    }
     const btn = e.target.closest("[data-cat]");
     if (btn) { state.activeFoodCat = btn.dataset.cat; renderFood(); }
+  });
+  document.getElementById("foodCatsEditorList").addEventListener("input", (e) => {
+    const inp = e.target.closest("[data-cat-input]");
+    if (inp) {
+      const idx = Number(inp.dataset.catInput);
+      if (draftFoodCats[idx]) draftFoodCats[idx].label = inp.value;
+    }
+  });
+  document.getElementById("foodCatsEditorList").addEventListener("click", (e) => {
+    const rem = e.target.closest("[data-cat-remove]");
+    if (!rem) return;
+    if (draftFoodCats.length <= 1) {
+      showToast("Cần giữ lại ít nhất 1 mục quán ăn!");
+      return;
+    }
+    const idx = Number(rem.dataset.catRemove);
+    draftFoodCats.splice(idx, 1);
+    renderFoodCatsEditor();
+  });
+  document.getElementById("btnAddFoodCatRow").addEventListener("click", () => {
+    const inp = document.getElementById("newFoodCatInput");
+    const label = inp.value.trim();
+    if (!label) { inp.focus(); return; }
+    draftFoodCats.push({ id: "cat-" + Date.now(), label });
+    inp.value = "";
+    renderFoodCatsEditor();
+  });
+  document.getElementById("foodCatsForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cleaned = draftFoodCats
+      .map((c) => ({ id: c.id, label: (c.label || "").trim() }))
+      .filter((c) => c.label);
+    if (!cleaned.length) { showToast("Cần có ít nhất 1 mục quán ăn!"); return; }
+    state.foodCategories = cleaned;
+    const validIds = new Set(cleaned.map((c) => c.id));
+    const fallbackId = cleaned[0].id;
+    state.foods = state.foods.map((f) => validIds.has(f.category) ? f : { ...f, category: fallbackId });
+    if (state.activeFoodCat !== "all" && state.activeFoodCat !== "wishlist" && !validIds.has(state.activeFoodCat)) {
+      state.activeFoodCat = "all";
+    }
+    saveState();
+    closeModal("foodCatsModal");
+    renderAll();
+    showToast("Đã cập nhật danh sách mục quán ăn!");
   });
   document.getElementById("foodGrid").addEventListener("click", (e) => {
     const w = e.target.closest("[data-food-wish]");

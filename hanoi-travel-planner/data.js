@@ -1,5 +1,5 @@
 // DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 22:14:38 20/12/2026)
-const DATA_VERSION = "2026-12-20-15:14:38";
+const DATA_VERSION = "2026-12-20-15:20:00";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -82,11 +82,18 @@ const HANOI_DATA = {
       "done": false
     }
   ],
+  "foodCategories": [
+    { "id": "breakfast", "label": "🌅 Ăn sáng" },
+    { "id": "lunch", "label": "☀️ Ăn trưa" },
+    { "id": "dinner", "label": "🌙 Ăn tối" },
+    { "id": "cafe", "label": "☕ Cà phê & Trà" },
+    { "id": "snack", "label": "🍡 Ăn vặt & Đêm" }
+  ],
   "foods": [
     {
       "id": "f-1797779623322",
       "name": "Bánh căn cô chín",
-      "category": "specialty",
+      "category": "lunch",
       "dish": "trứng cút, trứng gà, trứng vịt",
       "badge": "",
       "area": "",
@@ -99,7 +106,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797779141738",
       "name": "Tiệm gà tuktuk",
-      "category": "specialty",
+      "category": "lunch",
       "dish": "gà nướng xốt tiêu xanh 259-349k , gà nướng cơm lam 349-555k, set bbq 599k,",
       "badge": "",
       "area": "",
@@ -112,7 +119,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797778674678",
       "name": "Sữa cô lan",
-      "category": "pho-bun",
+      "category": "breakfast",
       "dish": "Sữa, hột gà, cacao",
       "badge": "",
       "area": "xuân hương",
@@ -125,7 +132,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797778582611",
       "name": "Chè Long Nga",
-      "category": "pho-bun",
+      "category": "breakfast",
       "dish": "chè",
       "badge": "",
       "area": "lâm viên",
@@ -151,7 +158,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797777003001",
       "name": "Lẩu mực lá é nẫu ơi",
-      "category": "specialty",
+      "category": "lunch",
       "dish": "Lẩu mực lá é",
       "badge": "",
       "area": "",
@@ -164,7 +171,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797776700134",
       "name": "Cà ri  chà  2",
-      "category": "pho-bun",
+      "category": "breakfast",
       "dish": "Cà ri",
       "badge": "",
       "area": "",
@@ -217,7 +224,7 @@ const HANOI_DATA = {
       "id": "f1",
       "name": "Phở Bò Gia Truyền Bát Đàn",
       "dish": "Phở bò tái chín / tái nạm",
-      "category": "pho-bun",
+      "category": "breakfast",
       "area": "Hoàn Kiếm",
       "address": "49 Bát Đàn, Hoàn Kiếm",
       "hours": "06:00 – 10:00 | 18:00 – 20:30",
@@ -230,7 +237,7 @@ const HANOI_DATA = {
       "id": "f2",
       "name": "Phở Thìn 13 Lò Đúc",
       "dish": "Phở bò tái lăn nhiều hành",
-      "category": "pho-bun",
+      "category": "breakfast",
       "area": "Hai Bà Trưng",
       "address": "13 Lò Đúc, Hai Bà Trưng",
       "hours": "06:00 – 20:30",
@@ -243,7 +250,7 @@ const HANOI_DATA = {
       "id": "f3",
       "name": "Phở Gà Nguyệt",
       "dish": "Phở gà trộn / phở gà nước đùi",
-      "category": "michelin",
+      "category": "dinner",
       "area": "Hoàn Kiếm",
       "address": "5B Phủ Doãn, Hoàn Kiếm",
       "hours": "06:30 – 13:00 | 17:00 – 00:00",
@@ -256,7 +263,7 @@ const HANOI_DATA = {
       "id": "f4",
       "name": "Bún Chả Hương Liên",
       "dish": "Bún chả Obama & Nem cua bể",
-      "category": "pho-bun",
+      "category": "breakfast",
       "area": "Hai Bà Trưng",
       "address": "24 Lê Văn Hưu, Hai Bà Trưng",
       "hours": "08:00 – 20:00",
@@ -269,7 +276,7 @@ const HANOI_DATA = {
       "id": "f5",
       "name": "Bún Chả Đắc Kim",
       "dish": "Bún chả truyền thống Phố Cổ",
-      "category": "pho-bun",
+      "category": "breakfast",
       "area": "Hoàn Kiếm",
       "address": "1 Hàng Mành, Hoàn Kiếm",
       "hours": "09:00 – 21:00",
@@ -282,7 +289,7 @@ const HANOI_DATA = {
       "id": "f6",
       "name": "Chả Cá Thăng Long",
       "dish": "Chả cá Lăng Lã Vọng",
-      "category": "michelin",
+      "category": "dinner",
       "area": "Hoàn Kiếm",
       "address": "6B Đường Thành, Hoàn Kiếm",
       "hours": "10:30 – 14:00 | 17:00 – 21:00",
@@ -295,7 +302,7 @@ const HANOI_DATA = {
       "id": "f7",
       "name": "Bún Thang Bà Đức",
       "dish": "Bún thang cổ truyền",
-      "category": "pho-bun",
+      "category": "breakfast",
       "area": "Hoàn Kiếm",
       "address": "48 Cầu Gỗ, Hoàn Kiếm",
       "hours": "18:00 – 22:00",
@@ -308,7 +315,7 @@ const HANOI_DATA = {
       "id": "f8",
       "name": "Phở Cuốn Hưng Bền / Hương Mai",
       "dish": "Phở cuốn & Phở chiên phồng",
-      "category": "specialty",
+      "category": "lunch",
       "area": "Ba Đình",
       "address": "118 Trấn Vũ & 25 Ngũ Xã, Ba Đình",
       "hours": "09:00 – 22:30",
@@ -321,7 +328,7 @@ const HANOI_DATA = {
       "id": "f9",
       "name": "Xôi Yến",
       "dish": "Xôi xéo thập cẩm (thịt kho, pate, gà xé)",
-      "category": "specialty",
+      "category": "lunch",
       "area": "Hoàn Kiếm",
       "address": "35B Nguyễn Hữu Huân, Hoàn Kiếm",
       "hours": "06:00 – 23:00",
@@ -334,7 +341,7 @@ const HANOI_DATA = {
       "id": "f10",
       "name": "Bánh Cuốn Bà Hoành",
       "dish": "Bánh cuốn Thanh Trì chả quế",
-      "category": "specialty",
+      "category": "lunch",
       "area": "Hai Bà Trưng",
       "address": "66 Tô Hiến Thành, Hai Bà Trưng",
       "hours": "06:00 – 20:00",
@@ -347,7 +354,7 @@ const HANOI_DATA = {
       "id": "f11",
       "name": "Nhà hàng Tầm Vị",
       "dish": "Mâm cơm gia đình Bắc Bộ",
-      "category": "michelin",
+      "category": "dinner",
       "area": "Ba Đình",
       "address": "4B Yên Thế, Ba Đình",
       "hours": "11:00 – 14:30 | 17:00 – 21:00",
@@ -360,7 +367,7 @@ const HANOI_DATA = {
       "id": "f12",
       "name": "Quán Ăn Ngon",
       "dish": "Ẩm thực truyền thống 3 miền",
-      "category": "michelin",
+      "category": "dinner",
       "area": "Hoàn Kiếm",
       "address": "18 Phan Bội Châu, Hoàn Kiếm",
       "hours": "06:30 – 22:00",
@@ -373,7 +380,7 @@ const HANOI_DATA = {
       "id": "f13",
       "name": "Bún Đậu Mắm Tôm Cô Tuyến",
       "dish": "Bún đậu chả cốm, dồi sụn, thịt chân giò",
-      "category": "specialty",
+      "category": "lunch",
       "area": "Hoàn Kiếm",
       "address": "Ngõ 31 Hàng Khay, Hoàn Kiếm",
       "hours": "10:00 – 21:00",

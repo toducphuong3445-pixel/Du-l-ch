@@ -276,21 +276,14 @@
             </div>
             <div class="panel-actions">
               <div class="search-box">
-                <input id="foodSearch" type="search" placeholder="Tìm phở, bún chả, cà phê, Hoàn Kiếm..." />
+                <input id="foodSearch" type="search" placeholder="Tìm quán ăn, món ngon, khu vực..." />
               </div>
+              <button id="btnManageFoodCats" class="btn btn-teal-soft" title="Đổi tên, thêm hoặc xóa các mục quán ăn">🏷️ Đổi tên mục</button>
               <button id="btnAddFood" class="btn btn-coral">+ Thêm quán ăn</button>
             </div>
           </div>
 
-          <div class="chip-group" id="foodCategoryBar">
-            <button class="chip active" data-cat="all">Tất cả</button>
-            <button class="chip" data-cat="pho-bun">Phở &amp; Bún</button>
-            <button class="chip" data-cat="specialty">Đặc sản địa phương</button>
-            <button class="chip" data-cat="michelin">Michelin / Nhà hàng</button>
-            <button class="chip" data-cat="cafe">Cà phê &amp; Trà</button>
-            <button class="chip" data-cat="snack">Ăn vặt &amp; Đêm</button>
-            <button class="chip" data-cat="wishlist">❤️ Đã lưu (<span id="wishChipCount">0</span>)</button>
-          </div>
+          <div class="chip-group" id="foodCategoryBar"></div>
 
           <div id="foodGrid" class="card-grid"></div>
         </section>
@@ -517,14 +510,8 @@
             <input id="foodName" type="text" required placeholder="VD: Phở Gia Truyền Bát Đàn" />
           </div>
           <div>
-            <label for="foodCategory">Nhóm món</label>
-            <select id="foodCategory">
-              <option value="pho-bun">Phở &amp; Bún</option>
-              <option value="specialty">Đặc sản địa phương</option>
-              <option value="michelin">Michelin / Nhà hàng</option>
-              <option value="cafe">Cà phê &amp; Trà</option>
-              <option value="snack">Ăn vặt &amp; Đêm</option>
-            </select>
+            <label for="foodCategory">Mục / Bữa ăn</label>
+            <select id="foodCategory"></select>
           </div>
         </div>
         <div class="form-row two">
@@ -824,6 +811,29 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="tripMetaModal">Hủy</button>
           <button type="submit" class="btn btn-coral">Lưu giao diện chuyến đi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 8: Manage / Rename Food Categories -->
+  <div id="foodCatsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="foodCatsModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🏷️ Đổi tên &amp; Quản lý các mục Quán ăn</h3>
+        <button class="icon-btn" data-close-modal="foodCatsModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="foodCatsForm" class="modal-body">
+        <p class="muted">Bạn có thể sửa tên trực tiếp từng mục (VD: Ăn sáng, Ăn trưa, Ăn tối, Ăn vặt…), thêm mục mới hoặc xóa mục không cần dùng.</p>
+        <div id="foodCatsEditorList" class="cat-editor-list"></div>
+        <div class="inline-add-form">
+          <input id="newFoodCatInput" type="text" placeholder="Tên mục mới (VD: 🦞 Hải sản, 🍲 Lẩu nướng)..." />
+          <button type="button" id="btnAddFoodCatRow" class="btn btn-teal-soft">+ Thêm mục</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="foodCatsModal">Hủy</button>
+          <button type="submit" class="btn btn-coral">Lưu danh sách mục</button>
         </div>
       </form>
     </div>

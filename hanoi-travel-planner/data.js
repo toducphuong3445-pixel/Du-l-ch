@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 22:14:38 20/12/2026)
-const DATA_VERSION = "2026-12-20-15:20:00";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 22:59:30 20/12/2026)
+const DATA_VERSION = "2026-12-20-15:59:30";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -83,17 +83,32 @@ const HANOI_DATA = {
     }
   ],
   "foodCategories": [
-    { "id": "breakfast", "label": "🌅 Ăn sáng" },
-    { "id": "lunch", "label": "☀️ Ăn trưa" },
-    { "id": "dinner", "label": "🌙 Ăn tối" },
-    { "id": "cafe", "label": "☕ Cà phê & Trà" },
-    { "id": "snack", "label": "🍡 Ăn vặt & Đêm" }
+    {
+      "id": "breakfast",
+      "label": "🌅 Ăn sáng"
+    },
+    {
+      "id": "lunch",
+      "label": "☀️ Ăn trưa"
+    },
+    {
+      "id": "dinner",
+      "label": "🌙 Ăn tối"
+    },
+    {
+      "id": "cafe",
+      "label": "☕ Cà phê & Trà"
+    },
+    {
+      "id": "snack",
+      "label": "🍡 Ăn vặt & Đêm"
+    }
   ],
   "foods": [
     {
       "id": "f-1797779623322",
       "name": "Bánh căn cô chín",
-      "category": "lunch",
+      "category": "breakfast",
       "dish": "trứng cút, trứng gà, trứng vịt",
       "badge": "",
       "area": "",
@@ -119,7 +134,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797778674678",
       "name": "Sữa cô lan",
-      "category": "breakfast",
+      "category": "snack",
       "dish": "Sữa, hột gà, cacao",
       "badge": "",
       "area": "xuân hương",
@@ -132,7 +147,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797778582611",
       "name": "Chè Long Nga",
-      "category": "breakfast",
+      "category": "snack",
       "dish": "chè",
       "badge": "",
       "area": "lâm viên",
@@ -171,7 +186,7 @@ const HANOI_DATA = {
     {
       "id": "f-1797776700134",
       "name": "Cà ri  chà  2",
-      "category": "breakfast",
+      "category": "dinner",
       "dish": "Cà ri",
       "badge": "",
       "area": "",

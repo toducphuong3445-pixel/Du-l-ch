@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 15:53:43 20/12/2026)
-const DATA_VERSION = "2026-12-20-08:53:43";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 22:14:38 20/12/2026)
+const DATA_VERSION = "2026-12-20-15:14:38";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -83,6 +83,136 @@ const HANOI_DATA = {
     }
   ],
   "foods": [
+    {
+      "id": "f-1797779623322",
+      "name": "Bánh căn cô chín",
+      "category": "specialty",
+      "dish": "trứng cút, trứng gà, trứng vịt",
+      "badge": "",
+      "area": "",
+      "hours": "07:00 – 21:00",
+      "address": "2/35 phạm ngũ lão,p3 đà lạt",
+      "price": "25.000 – 30.000đ",
+      "costNum": 60000,
+      "desc": "2/35 phạm ngũ lão/ lô 15 hẻm 36,p3 đà lạt"
+    },
+    {
+      "id": "f-1797779141738",
+      "name": "Tiệm gà tuktuk",
+      "category": "specialty",
+      "dish": "gà nướng xốt tiêu xanh 259-349k , gà nướng cơm lam 349-555k, set bbq 599k,",
+      "badge": "",
+      "area": "",
+      "hours": "07:00 – 21:00",
+      "address": "39 trần đại nghĩa, đà lạt",
+      "price": "250.000 – 600.000đ",
+      "costNum": 650000,
+      "desc": "https://www.tiktok.com/@anhbangatuktukdalat/video/7651927590474648852?lang=en&q=ti%E1%BB%87m%20g%C3%A0%20tuktuk&t=1797778835219"
+    },
+    {
+      "id": "f-1797778674678",
+      "name": "Sữa cô lan",
+      "category": "pho-bun",
+      "dish": "Sữa, hột gà, cacao",
+      "badge": "",
+      "area": "xuân hương",
+      "hours": "17:00 – 24:00",
+      "address": "82a nguyễn chí thanh, xuân hương",
+      "price": "10.000 – 20.000đ",
+      "costNum": 60000,
+      "desc": ""
+    },
+    {
+      "id": "f-1797778582611",
+      "name": "Chè Long Nga",
+      "category": "pho-bun",
+      "dish": "chè",
+      "badge": "",
+      "area": "lâm viên",
+      "hours": "12:00 – 22:00",
+      "address": "209  bùi thị xuân, lâm viên",
+      "price": "50.000 – 80.000đ",
+      "costNum": 65000,
+      "desc": ""
+    },
+    {
+      "id": "f-1797778473438",
+      "name": "Bánh tráng nướng cô hiệp",
+      "category": "snack",
+      "dish": "Bánh tráng nướng, thịt nướng",
+      "badge": "",
+      "area": "cam ly",
+      "hours": "14:30 – 23:00",
+      "address": "337 hai bà trưng, cam ly",
+      "price": "100.000đ",
+      "costNum": 0,
+      "desc": ""
+    },
+    {
+      "id": "f-1797777003001",
+      "name": "Lẩu mực lá é nẫu ơi",
+      "category": "specialty",
+      "dish": "Lẩu mực lá é",
+      "badge": "",
+      "area": "",
+      "hours": "11:00 – 21:00",
+      "address": "91 đường hai bà trưng, cam ly",
+      "price": "50.000 – 80.000đ",
+      "costNum": 65000,
+      "desc": ""
+    },
+    {
+      "id": "f-1797776700134",
+      "name": "Cà ri  chà  2",
+      "category": "pho-bun",
+      "dish": "Cà ri",
+      "badge": "",
+      "area": "",
+      "hours": "16:00 – 21:00",
+      "address": "3/3 bà triệu, xuân hương",
+      "price": "50.000 – 80.000đ",
+      "costNum": 65000,
+      "desc": ""
+    },
+    {
+      "id": "f-1797775286736",
+      "name": "Sữa chua Quyên",
+      "category": "snack",
+      "dish": "flan, rau câu",
+      "badge": "",
+      "area": "75 ngô quyền, cam ly",
+      "hours": "08:00 – 21:00",
+      "address": "75 ngô quyền, cam ly",
+      "price": "5.000 – 10.000đ",
+      "costNum": 5,
+      "desc": ""
+    },
+    {
+      "id": "f-1797774431288",
+      "name": "Kem Phụng",
+      "category": "snack",
+      "dish": "kem bơ",
+      "badge": "",
+      "area": "Xuân hương",
+      "hours": "09:00 – 23:00",
+      "address": "97A nguyễn văn trỗi, xuân hương",
+      "price": "30.000 – 50.000đ",
+      "costNum": 40,
+      "desc": "CN1: Lầu 2 chợ đà lạt\nCN2: 97A nguyễn văn trỗi, xuân hương"
+    },
+    {
+      "id": "f-1797774250043",
+      "name": "Bánh đúc -  chè mè đen",
+      "category": "snack",
+      "dish": "Bánh đúc -  chè mè đen",
+      "badge": "",
+      "area": "215 phan đình phùng, xuân hương",
+      "hours": "14:00 – 19:00",
+      "address": "215 phan đình phùng, xuân hương",
+      "price": "10.000 – 20.000đ",
+      "costNum": 20,
+      "desc": ""
+    },
     {
       "id": "f1",
       "name": "Phở Bò Gia Truyền Bát Đàn",
@@ -294,6 +424,19 @@ const HANOI_DATA = {
   ],
   "transport": {
     "motorbike": [
+      {
+        "id": "tr-1797758057442",
+        "name": "Thuê xe Trí An",
+        "area": "38 triệu việt vương,p3, đà lạt",
+        "types": "Xe số, xe ga",
+        "priceLabel": "80.000-120.000",
+        "dailyCost": 150000,
+        "deposit": "0903191216",
+        "highlights": [
+          "giao tận nơi, 24/7"
+        ],
+        "tip": ""
+      },
       {
         "id": "m1",
         "name": "MOTOGO Hà Nội",

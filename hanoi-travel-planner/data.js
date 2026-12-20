@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 13:01:56 20/12/2026)
-const DATA_VERSION = "2026-12-20-06:01:56";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 15:53:43 20/12/2026)
+const DATA_VERSION = "2026-12-20-08:53:43";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -29,7 +29,7 @@ const HANOI_DATA = {
       "title": "Lên xe đi Đà Lạt",
       "area": "Bến xe miền tây",
       "cost": 653500,
-      "address": "Phố Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
+      "address": "Bến xe miền tây",
       "note": "Tới trc 30p",
       "done": false
     },
@@ -46,222 +46,6 @@ const HANOI_DATA = {
       "done": false
     },
     {
-      "id": "d2-1",
-      "day": 2,
-      "time": "07:30",
-      "title": "Viếng Lăng Bác, Quảng trường Ba Đình & Chùa Một Cột",
-      "category": "sightseeing",
-      "area": "Ba Đình",
-      "address": "2 Hùng Vương, Ba Đình, Hà Nội",
-      "cost": 40000,
-      "note": "Lăng mở sáng T3, T4, T5, T7, CN (đóng T2 & T6). Trang phục lịch sự, qua Phủ Chủ tịch & Nhà sàn Bác Hồ.",
-      "done": false
-    },
-    {
-      "id": "d2-2",
-      "day": 2,
-      "time": "10:30",
-      "title": "Hoàng Thành Thăng Long (Di sản UNESCO)",
-      "category": "sightseeing",
-      "area": "Ba Đình",
-      "address": "19C Hoàng Diệu, Ba Đình, Hà Nội",
-      "cost": 100000,
-      "note": "Tham quan Đoan Môn, Điện Kính Thiên, Nhà và Hầm D67, khu khảo cổ 18 Hoàng Diệu.",
-      "done": false
-    },
-    {
-      "id": "d2-3",
-      "day": 2,
-      "time": "12:30",
-      "title": "Ăn trưa Phở Cuốn & Phở Chiên Phồng Ngũ Xã",
-      "category": "food",
-      "area": "Ba Đình",
-      "address": "118 Trấn Vũ (Hưng Bền) hoặc 25 Ngũ Xã, Ba Đình",
-      "cost": 100000,
-      "note": "Gọi phở cuốn thịt bò, phở chiên phồng và nộm bò khô/rau muống.",
-      "done": false
-    },
-    {
-      "id": "d2-4",
-      "day": 2,
-      "time": "14:30",
-      "title": "Văn Miếu – Quốc Tử Giám",
-      "category": "sightseeing",
-      "area": "Đống Đa",
-      "address": "58 Quốc Tử Giám, Đống Đa, Hà Nội",
-      "cost": 70000,
-      "note": "Trường đại học đầu tiên của Việt Nam, check-in Khuê Văn Các và 82 bia Tiến sĩ.",
-      "done": false
-    },
-    {
-      "id": "d2-5",
-      "day": 2,
-      "time": "16:30",
-      "title": "Chùa Trấn Quốc & Đón hoàng hôn Hồ Tây",
-      "category": "sightseeing",
-      "area": "Tây Hồ",
-      "address": "Đường Thanh Niên, Tây Hồ, Hà Nội",
-      "cost": 80000,
-      "note": "Ngôi chùa hơn 1.500 năm tuổi. Sau đó dạo đường Thanh Niên, thưởng thức Bánh Tôm Hồ Tây.",
-      "done": false
-    },
-    {
-      "id": "d2-6",
-      "day": 2,
-      "time": "19:00",
-      "title": "Ăn tối Lẩu Riêu Cua Bắp Bò hoặc Bún Đậu Mắm Tôm",
-      "category": "food",
-      "area": "Hoàn Kiếm",
-      "address": "Phố Phó Đức Chính hoặc Hàng Khay, Hà Nội",
-      "cost": 180000,
-      "note": "Buổi tối se lạnh ăn lẩu riêu cua bắp bò sườn sụn dọc phố Phó Đức Chính cực kỳ chuẩn vị.",
-      "done": false
-    },
-    {
-      "id": "d2-7",
-      "day": 2,
-      "time": "21:00",
-      "title": "Check-in Phố Đường Tàu hoặc Tour Đêm Văn Miếu",
-      "category": "nightlife",
-      "area": "Hoàn Kiếm",
-      "address": "Khu Phùng Hưng – Trần Phú hoặc 58 Quốc Tử Giám",
-      "cost": 100000,
-      "note": "Tuân thủ an toàn đường sắt khi ngồi cà phê phố đường tàu; hoặc đặt tour 3D Mapping đêm Văn Miếu (~199k).",
-      "done": false
-    },
-    {
-      "id": "d3-1",
-      "day": 3,
-      "time": "08:00",
-      "title": "Ăn sáng Xôi Yến hoặc Bánh Cuốn Bà Hoành",
-      "category": "food",
-      "area": "Hoàn Kiếm",
-      "address": "35B Nguyễn Hữu Huân (Xôi Yến) / 66 Tô Hiến Thành",
-      "cost": 55000,
-      "note": "Xôi xéo hành phi thịt kho trứng pate hoặc bánh cuốn tráng tay chả quế nóng hổi.",
-      "done": false
-    },
-    {
-      "id": "d3-2",
-      "day": 3,
-      "time": "09:30",
-      "title": "Làng gốm Bát Tràng & Bảo tàng Gốm (Tinh hoa Làng nghề Việt)",
-      "category": "sightseeing",
-      "area": "Gia Lâm",
-      "address": "Thôn 5, Xã Bát Tràng, Gia Lâm, Hà Nội",
-      "cost": 150000,
-      "note": "Cách trung tâm ~13km (đi xe máy hoặc Bus 47A từ Long Biên). Tự tay vuốt gốm, check-in kiến trúc 7 bàn xoay.",
-      "done": false
-    },
-    {
-      "id": "d3-3",
-      "day": 3,
-      "time": "13:00",
-      "title": "Ăn trưa Bún Thang Bà Đức",
-      "category": "food",
-      "area": "Hoàn Kiếm",
-      "address": "48 Cầu Gỗ, Hoàn Kiếm, Hà Nội",
-      "cost": 70000,
-      "note": "Món bún tinh tế nhất đất Hà Thành với nước dùng thanh ngọt, trứng tráng mỏng, giò lụa, thịt gà xé.",
-      "done": false
-    },
-    {
-      "id": "d3-4",
-      "day": 3,
-      "time": "15:00",
-      "title": "Bảo tàng Dân tộc học Việt Nam (hoặc Bảo tàng Mỹ thuật)",
-      "category": "sightseeing",
-      "area": "Cầu Giấy",
-      "address": "Đường Nguyễn Văn Huyên, Cầu Giấy, Hà Nội",
-      "cost": 40000,
-      "note": "Đóng cửa Thứ 2. Khu vườn kiến trúc ngoài trời với nhà Rông, nhà sàn Ê-đê cực rộng và đẹp.",
-      "done": false
-    },
-    {
-      "id": "d3-5",
-      "day": 3,
-      "time": "17:30",
-      "title": "Ngắm hoàng hôn trên Cầu Long Biên lịch sử",
-      "category": "sightseeing",
-      "area": "Hoàn Kiếm",
-      "address": "Cầu Long Biên, Hoàn Kiếm – Long Biên, Hà Nội",
-      "cost": 0,
-      "note": "Cây cầu hơn 120 năm tuổi bắc qua sông Hồng. Có thể ghé quán cà phê Serein nhìn thẳng ra cầu.",
-      "done": false
-    },
-    {
-      "id": "d3-6",
-      "day": 3,
-      "time": "19:30",
-      "title": "Xem Múa Rối Nước Thăng Long",
-      "category": "nightlife",
-      "area": "Hoàn Kiếm",
-      "address": "57B Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
-      "cost": 150000,
-      "note": "Nên đặt vé trước 1–2 ngày. Suất diễn kéo dài ~50 phút, nghệ thuật dân gian đặc sắc.",
-      "done": false
-    },
-    {
-      "id": "d3-7",
-      "day": 3,
-      "time": "21:00",
-      "title": "Food tour đêm Phố Cổ (Đồng Xuân – Hàng Điếu – Tống Duy Tân)",
-      "category": "food",
-      "area": "Hoàn Kiếm",
-      "address": "Ngõ Chợ Đồng Xuân & Phố Hàng Điếu, Hoàn Kiếm",
-      "cost": 120000,
-      "note": "Bánh gối, bún ốc, miến lươn trộn, chè 4 mùa (4 Hàng Cân) hoặc cháo sườn sụn Huyền Anh.",
-      "done": false
-    },
-    {
-      "id": "d4-1",
-      "day": 4,
-      "time": "08:00",
-      "title": "Ăn sáng Phở Gà Nguyệt (Bib Gourmand Michelin) hoặc Bánh Mì 25",
-      "category": "food",
-      "area": "Hoàn Kiếm",
-      "address": "5B Phủ Doãn / 25 Hàng Cá, Hoàn Kiếm, Hà Nội",
-      "cost": 60000,
-      "note": "Phở gà trộn đùi cánh siêu ngon. Hoặc chọn ngày 4 đi Day-trip Ninh Bình / Làng cổ Đường Lâm.",
-      "done": false
-    },
-    {
-      "id": "d4-2",
-      "day": 4,
-      "time": "09:30",
-      "title": "Mua đặc sản Hà Nội làm quà",
-      "category": "shopping",
-      "area": "Hoàn Kiếm",
-      "address": "Phố Hàng Đường (Ô mai) & Phố Cổ",
-      "cost": 300000,
-      "note": "Gợi ý: Ô mai Hồng Lam (11 Hàng Đường), Cốm Làng Vòng, Trà sen Tây Hồ, Bánh chả Bảo Phương.",
-      "done": false
-    },
-    {
-      "id": "d4-3",
-      "day": 4,
-      "time": "12:00",
-      "title": "Ăn trưa Cơm Bắc tại Tầm Vị (1 sao Michelin) hoặc Quán Ăn Ngon",
-      "category": "food",
-      "area": "Ba Đình",
-      "address": "4B Yên Thế (Tầm Vị) / 18 Phan Bội Châu (Quán Ăn Ngon)",
-      "cost": 250000,
-      "note": "Tầm Vị cần đặt bàn trước vài ngày. Quán Ăn Ngon không gian biệt thự cổ rộng rãi, dễ đi theo đoàn.",
-      "done": false
-    },
-    {
-      "id": "d4-4",
-      "day": 4,
-      "time": "14:30",
-      "title": "Cà phê Đinh view Hồ Gươm & Di chuyển ra sân bay / bến xe",
-      "category": "cafe",
-      "area": "Hoàn Kiếm",
-      "address": "13 Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
-      "cost": 50000,
-      "note": "Lên tầng 2 quán cà phê cổ ngắm Hồ Gươm lần cuối. Ra sân bay Nội Bài nên đi trước giờ bay 2.5–3 tiếng.",
-      "done": false
-    },
-    {
       "id": "act-1797746436589",
       "day": 1,
       "time": "20:00",
@@ -271,6 +55,30 @@ const HANOI_DATA = {
       "cost": 50000,
       "address": "",
       "note": "",
+      "done": false
+    },
+    {
+      "id": "act-1797756383881",
+      "day": 2,
+      "time": "14:00",
+      "category": "sightseeing",
+      "title": "Nhận phòng",
+      "area": "Đà Lạt",
+      "cost": 0,
+      "address": "No. 26, Tran Le Street, Đà Lạt, Việt Nam",
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "act-1797756445641",
+      "day": 4,
+      "time": "00:00",
+      "category": "sightseeing",
+      "title": "Trả phòng",
+      "area": "Đà Lạt",
+      "cost": 0,
+      "address": "No. 26, Tran Le Street, Đà Lạt, Việt Nam",
+      "note": "Trả phòng ks",
       "done": false
     }
   ],
@@ -631,20 +439,16 @@ const HANOI_DATA = {
   "hotels": [
     {
       "id": "h1",
-      "name": "Little Charm Hanoi Hostel",
+      "name": "TTR Vincent Hotel",
       "tier": "budget",
       "tierLabel": "Tiết kiệm",
-      "area": "Hoàn Kiếm",
-      "address": "44 Hàng Bồ, Hoàn Kiếm",
-      "distance": "Cách Hồ Gươm ~600m (7 phút đi bộ)",
-      "pricePerNight": 650000,
-      "priceRange": "500.000 – 850.000đ/đêm",
-      "amenities": [
-        "Hồ bơi mini trong nhà",
-        "Bao gồm ăn sáng",
-        "Ngay lõi Phố Cổ"
-      ],
-      "desc": "Phòng riêng & dorm sạch đẹp, thiết kế ấm cúng kiểu Đông Dương. Cực hợp cho bạn trẻ hoặc nhóm bạn muốn tiết kiệm mà vẫn ở ngay trung tâm."
+      "area": "Đà Lạt",
+      "pricePerNight": 326000,
+      "priceRange": "326.000đ/đêm",
+      "address": "No. 26, Tran Le Street, Đà Lạt, Việt Nam",
+      "distance": "",
+      "amenities": [],
+      "desc": ""
     },
     {
       "id": "h2",

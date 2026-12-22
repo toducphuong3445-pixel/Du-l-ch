@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:03:02 22/12/2026)
-const DATA_VERSION = "2026-12-22-14:03:02";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:44:48 22/12/2026)
+const DATA_VERSION = "2026-12-22-14:44:48";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -72,13 +72,25 @@ const HANOI_DATA = {
     {
       "id": "act-1797756445641",
       "day": 4,
-      "time": "00:00",
+      "time": "12:00",
       "category": "sightseeing",
       "title": "Trả phòng",
       "area": "Đà Lạt",
       "cost": 0,
       "address": "No. 26, Tran Le Street, Đà Lạt, Việt Nam",
       "note": "Trả phòng ks",
+      "done": false
+    },
+    {
+      "id": "act-1797950332793",
+      "day": 2,
+      "time": "05:00",
+      "category": "sightseeing",
+      "title": "Thuê xe",
+      "area": "Lâm Viên - Đà Lạt",
+      "cost": 500000,
+      "address": "76/2/7, Nguyễn Đình Chiểu, Lâm Viên - Đà Lạt, Lâm Đồng",
+      "note": "thuê xe",
       "done": false
     }
   ],

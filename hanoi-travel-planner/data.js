@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:44:48 22/12/2026)
-const DATA_VERSION = "2026-12-22-14:44:48";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:51:51 22/12/2026)
+const DATA_VERSION = "2026-12-22-14:51:51";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -91,6 +91,18 @@ const HANOI_DATA = {
       "cost": 500000,
       "address": "76/2/7, Nguyễn Đình Chiểu, Lâm Viên - Đà Lạt, Lâm Đồng",
       "note": "thuê xe",
+      "done": false
+    },
+    {
+      "id": "act-1797951091149",
+      "day": 1,
+      "time": "21:00",
+      "category": "sightseeing",
+      "title": "Mua đồ",
+      "area": "",
+      "cost": 500000,
+      "address": "275 Tô Hiến Thành, Hòa Hưng, Hồ Chí Minh",
+      "note": "9.00-22.00",
       "done": false
     }
   ],

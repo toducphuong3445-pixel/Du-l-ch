@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 22:59:30 20/12/2026)
-const DATA_VERSION = "2026-12-20-15:59:30";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:03:02 22/12/2026)
+const DATA_VERSION = "2026-12-22-14:03:02";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -105,6 +105,84 @@ const HANOI_DATA = {
     }
   ],
   "foods": [
+    {
+      "id": "f-1797947916337",
+      "name": "Sau Nhà Nướng & Chill",
+      "category": "breakfast",
+      "dish": "nướng order",
+      "badge": "",
+      "area": "Xuân  Hương",
+      "hours": "16:00 – 23:00",
+      "address": "90 Hoàng Hoa Thám, Xuân  Hương, Đà Lạt",
+      "price": "100.000 – 500.000đ",
+      "costNum": 500000,
+      "desc": "0988.831.480"
+    },
+    {
+      "id": "f-1797947771976",
+      "name": "BBQ Garden Đà Lạt",
+      "category": "breakfast",
+      "dish": "Buffet nướng",
+      "badge": "",
+      "area": "Cam Ly",
+      "hours": "12:00 – 22:00",
+      "address": "21 Hoàng Diệu phường Cam Ly thành phố Đà Lạt",
+      "price": "269.000 – 339.000đ",
+      "costNum": 65000,
+      "desc": "Liên hệ đặt bàn: 0372179379 (zallo)"
+    },
+    {
+      "id": "f-1797946689418",
+      "name": "Nướng này nọ",
+      "category": "dinner",
+      "dish": "nướng bò, heo, sụn",
+      "badge": "",
+      "area": "",
+      "hours": "07:00 – 21:00",
+      "address": "hẻm 8 đường nguyễn du",
+      "price": "299.000 – 899.000đ",
+      "costNum": 65000,
+      "desc": "combo từ 299.000 – 899.000đ"
+    },
+    {
+      "id": "f-1797945716939",
+      "name": "Mọ Tề BBQ",
+      "category": "breakfast",
+      "dish": "nướng",
+      "badge": "",
+      "area": "phường 4",
+      "hours": "13:00 – 23:00",
+      "address": "Số 1 Lê Hồng Phong, phường 4, Đà Lạt, Lâm Đồng",
+      "price": "50.000 – 300.000đ",
+      "costNum": 65000,
+      "desc": ""
+    },
+    {
+      "id": "f-1797937210540",
+      "name": "KALACÁ  Đà Lạt",
+      "category": "lunch",
+      "dish": "Lẩu cá tầm",
+      "badge": "",
+      "area": "",
+      "hours": "09:00 – 22:00",
+      "address": "7A, Huỳnh Thúc Kháng Đà Lạt",
+      "price": "300.000 – 500.000đ",
+      "costNum": 400000,
+      "desc": "bắt cá cân kí, chọn cách nấu"
+    },
+    {
+      "id": "f-1797936775777",
+      "name": "Lẩu tôm bầu đà lạt",
+      "category": "dinner",
+      "dish": "Lẩu bò, tôm, chạo tôm",
+      "badge": "",
+      "area": "Xuân Hương",
+      "hours": "11:00 - 13h:30 // 16:00 - 23:00",
+      "address": "287/35 Phan Đình Phùng, Phường Xuân Hương, Đà Lạt",
+      "price": "39.000 – 399.000đ",
+      "costNum": 500,
+      "desc": "0868.75.57.94 - 07722.77723"
+    },
     {
       "id": "f-1797779623322",
       "name": "Bánh căn cô chín",

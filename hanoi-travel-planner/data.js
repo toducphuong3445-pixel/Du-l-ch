@@ -1,5 +1,5 @@
-// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:51:51 22/12/2026)
-const DATA_VERSION = "2026-12-22-14:51:51";
+// DỮ LIỆU GỐC - Đà Lạt - Phan  Thiết (Xuất lúc 21:38:32 23/12/2026)
+const DATA_VERSION = "2026-12-23-14:38:32";
 
 const HANOI_DATA = {
   "tripMeta": {
@@ -126,9 +126,78 @@ const HANOI_DATA = {
     {
       "id": "snack",
       "label": "🍡 Ăn vặt & Đêm"
+    },
+    {
+      "id": "cat-1798021938386",
+      "label": "Khu vui chơi"
     }
   ],
   "foods": [
+    {
+      "id": "f-1798024164574",
+      "name": "Lạc Hư Cổ Trấn hoặc Miền Du Mục",
+      "category": "cat-1798021938386",
+      "dish": "Chụp ảnh",
+      "badge": "",
+      "area": "",
+      "hours": "05:00 – 20:00",
+      "address": "Đường Lâm Văn Thạnh, Đà Lạt",
+      "price": "150.000 – 200.000đ",
+      "costNum": 200000,
+      "desc": "0886 843 460. 150 vé 1 khu kèm nước 200 kèm xiên với bắn cung với nước 2 khu"
+    },
+    {
+      "id": "f-1798023935284",
+      "name": "Đồi yumonang",
+      "category": "cat-1798021938386",
+      "dish": "Săn mây",
+      "badge": "",
+      "area": "",
+      "hours": "05:00 – 21:00",
+      "address": "Lạc Dương, Lâm Đồng, Việt Nam",
+      "price": "0đ",
+      "costNum": 0,
+      "desc": ""
+    },
+    {
+      "id": "f-1798023768695",
+      "name": "Mì Sườn Xá Xíu",
+      "category": "lunch",
+      "dish": "Mì sườn xá xíu",
+      "badge": "",
+      "area": "",
+      "hours": "11:00 – 15:00",
+      "address": "71 yersin, p.10, đà lạt",
+      "price": "38.000 – 90.000đ",
+      "costNum": 90000,
+      "desc": "menu quán có Mì sườn xá xíu cay/cay vừa/ko cay 90k/tô, bánh nướng phô mai 38k, nước suối 10k. 71 yersin, p.10, đà lạt (trong bánh căn Phương)"
+    },
+    {
+      "id": "f-1798023338238",
+      "name": "Langbiang Land",
+      "category": "cat-1798021938386",
+      "dish": "Vui chơi",
+      "badge": "",
+      "area": "",
+      "hours": "07:00 – 17:00",
+      "address": "93A Bidoup, Đà Lạt, Lâm Đồng",
+      "price": "155.000đ",
+      "costNum": 155000,
+      "desc": "0923 519 519"
+    },
+    {
+      "id": "f-1798023250162",
+      "name": "MONGO LAND",
+      "category": "cat-1798021938386",
+      "dish": "Vui chơi",
+      "badge": "",
+      "area": "",
+      "hours": "07:00 – 17:00",
+      "address": "Tổ 16 Thôn 1 Tà Nung - Đà Lạt",
+      "price": "120.000đ",
+      "costNum": 120000,
+      "desc": "CB vé + trò chơi : 120k/ng\nCB vé + trò chơi + nước: 140k/ng"
+    },
     {
       "id": "f-1797947916337",
       "name": "Sau Nhà Nướng & Chill",
